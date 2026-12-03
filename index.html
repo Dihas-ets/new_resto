@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#771126">
+<title>La Braise — Commandez, on vous livre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="lock">
+
+<div id="loader"><div class="ld"><span class="flame"></span>La Braise</div></div>
+
+<!-- ===== HEADER ===== -->
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a href="#top" class="logo"><span class="flame"></span>La Braise</a>
+    <div class="head-loc"><small>Livrer à</small><b>📍 Cotonou, Fidjrossè</b></div>
+    <nav class="nav">
+      <a href="#menu">Menu</a><a href="#livraison">Livraison</a><a href="#top-ventes">Top ventes</a><a href="#offres">Offres</a><a href="#faq">FAQ</a>
+    </nav>
+    <a href="#menu" class="btn btn-primary head-cta">Commander</a>
+    <button class="cart-btn" id="cartBtn" aria-label="Panier">🛍️<span class="badge" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<!-- ===== HERO VIDEO ===== -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <div class="img" data-e="🔥"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&q=80" alt=""></div>
+    <!-- 👉 Remplace "video.mp4" par ta propre vidéo (même dossier que ce fichier) -->
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&q=80">
+      <source src="assets/resto_header.mp4" type="video/mp4">
+      <source src="assets/resto_header.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="container hero-in">
+    <span class="live fx"><i></i>Ouvert maintenant · Livraison en 30 min</span>
+    <h1><span class="ln"><span>Le goût du feu,</span></span><span class="ln"><span><em>livré chez vous.</em></span></span></h1>
+    <p class="lead fx d1">Grillades et plats maison, préparés au feu de bois.</p>
+    <div class="hero-ctas fx d2">
+      <a href="#menu" class="btn btn-primary pulse">Commander maintenant <span class="ar">→</span></a>
+      <a href="#livraison" class="btn btn-light hero-zones">🛵 Voir les zones de livraison</a>
+    </div>
+    <div class="hero-chips fx d3">
+      <div class="chip"><span class="ico">⏱️</span><div><b>25–35 min</b><small>Livraison</small></div></div>
+      <div class="chip"><span class="ico">⭐</span><div><b>4,9 / 5</b><small>2 300 avis</small></div></div>
+      <div class="chip"><span class="ico">🎁</span><div><b>Livraison offerte</b><small>dès 15 000 F</small></div></div>
+    </div>
+  </div>
+  <div class="mobile-highlights" aria-label="Informations de livraison">
+    <div class="mh-status"><span class="mh-open"><i></i>Ouvert maintenant</span></div>
+    <div class="mh-grid">
+      <div class="mh-card"><b>25–35 min</b><small>Livraison</small></div>
+      <div class="mh-card"><b>4,9 / 5</b><small>2 300 avis</small></div>
+      <div class="mh-card"><b>Offerte</b><small>dès 15 000 F</small></div>
+    </div>
+  </div>
+  <button class="video-toggle" id="vidToggle" aria-label="Pause vidéo">❚❚</button>
+  <div class="scroll-cue"></div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-head">
+      <div><span class="kicker rv">🍽️ Notre menu</span><h2 class="rv">Qu'est-ce qui vous <em>fait envie</em> ?</h2></div>
+      <label class="search rv">🔍<input id="search" placeholder="Rechercher un plat, une boisson…"></label>
+    </div>
+    <div class="cats-wrap"><div class="cats" id="cats"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===== LIVRAISON ===== -->
+<section class="deliv" id="livraison">
+  <div class="container deliv-grid">
+    <div>
+      <span class="kicker rv">🛵 Livraison disponible</span>
+      <h2 class="rv" style="margin:14px 0">Chaud, rapide,<br><em>jusqu'à votre porte.</em></h2>
+      <p class="sub rv">Nos livreurs à moto sillonnent la ville 7j/7 de 11h à 23h. Suivez votre commande en direct et payez à la livraison ou par Mobile Money.</p>
+      <div class="zones rv"><span>Fidjrossè</span><span>Cadjèhoun</span><span>Akpakpa</span><span>Haie Vive</span><span>Calavi</span><span>Gbégamey</span><span>Cocotiers</span></div>
+      <form class="check rv" id="checkForm"><input id="checkIn" placeholder="Entrez votre quartier…" required><button class="btn btn-primary" style="padding:12px 20px">Vérifier</button></form>
+      <div class="check-res" id="checkRes"></div>
+      <div class="d-stats rv">
+        <div><b data-count="30">0</b><small>min en moyenne</small></div>
+        <div><b data-count="45">0</b><small>livreurs actifs</small></div>
+        <div><b data-count="98" data-suf="%">0</b><small>livrés à l'heure</small></div>
+      </div>
+    </div>
+    <div class="scene rv zoom" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="layer clouds" id="clouds"></div>
+      <div class="layer city" id="city"></div>
+      <div class="layer trees" id="trees"></div>
+      <div class="road"></div>
+      <div class="eta"><span class="dot">📍</span><div><b id="etaMin">12 min</b><small>Votre commande arrive</small></div></div>
+      <div class="bubble">Ça arrive bien chaud ! 🔥</div>
+      <div class="bike">
+        <span class="speed" style="top:40px;left:-30px;width:60px"></span>
+        <span class="speed" style="top:80px;left:-50px;width:40px;animation-delay:.3s"></span>
+        <span class="smoke"></span><span class="smoke"></span><span class="smoke"></span>
+        <svg viewBox="0 0 260 180">
+          <!-- delivery box -->
+          <rect x="22" y="38" width="66" height="58" rx="8" fill="#771126"/>
+          <rect x="22" y="38" width="66" height="14" rx="6" fill="#570b1e"/>
+          <text x="55" y="81" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="20" fill="#fff">LB</text>
+          <!-- body -->
+          <path d="M38 122 Q58 98 110 100 L168 100 Q186 96 196 112 L206 140 L92 142 Q68 142 58 128 Z" fill="#2b0b13"/>
+          <path d="M96 104 L166 104 Q176 104 182 112 L120 118 Q100 118 96 104 Z" fill="#f1bac5"/>
+          <rect x="84" y="90" width="52" height="12" rx="6" fill="#570b1e"/>
+          <!-- fork + handle -->
+          <line x1="200" y1="145" x2="184" y2="78" stroke="#570b1e" stroke-width="7" stroke-linecap="round"/>
+          <line x1="172" y1="76" x2="196" y2="72" stroke="#570b1e" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="200" cy="98" r="7" fill="#f1bac5"/>
+          <!-- rider -->
+          <path d="M112 98 L150 112 L160 138" stroke="#9e2945" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="154" y="132" width="20" height="9" rx="4" fill="#2b0b13"/>
+          <path d="M112 96 L130 50" stroke="#771126" stroke-width="26" stroke-linecap="round"/>
+          <path d="M128 60 L176 76" stroke="#771126" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="178" cy="76" r="5" fill="#9e5266"/>
+          <circle cx="135" cy="30" r="18" fill="#2b0b13"/>
+          <path d="M138 24 Q154 24 153 36 L140 36 Z" fill="#f1bac5" opacity=".85"/>
+          <rect x="118" y="38" width="10" height="4" rx="2" fill="#771126"/>
+          <!-- wheels -->
+          <g class="wheel"><circle cx="62" cy="145" r="27" fill="#2b0b13"/><circle cx="62" cy="145" r="15" fill="#d8cbbd"/><line x1="62" y1="131" x2="62" y2="159" stroke="#2b0b13" stroke-width="3"/><line x1="48" y1="145" x2="76" y2="145" stroke="#2b0b13" stroke-width="3"/><circle cx="62" cy="145" r="4" fill="#2b0b13"/></g>
+          <g class="wheel"><circle cx="200" cy="145" r="27" fill="#2b0b13"/><circle cx="200" cy="145" r="15" fill="#d8cbbd"/><line x1="200" y1="131" x2="200" y2="159" stroke="#2b0b13" stroke-width="3"/><line x1="186" y1="145" x2="214" y2="145" stroke="#2b0b13" stroke-width="3"/><circle cx="200" cy="145" r="4" fill="#2b0b13"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HORIZONTAL SCROLL ===== -->
+<section class="hs" id="top-ventes">
+  <div class="hs-sticky">
+    <div class="container hs-head">
+      <div><span class="kicker">🔥 Top ventes</span><h2 style="margin-top:12px">Les plus <em>commandés</em> cette semaine</h2></div>
+      <p class="sub" style="max-width:300px">Continuez à défiler, les plats glissent avec vous.</p>
+    </div>
+    <div class="hs-track" id="hsTrack"></div>
+    <div class="hs-bar"><i id="hsBar"></i></div>
+  </div>
+</section>
+
+<!-- ===== FLASH OFFER ===== -->
+<section id="offres">
+  <div class="container">
+    <div class="flash rv zoom">
+      <div class="flash-arts" aria-hidden="true">
+        <div class="flash-art flash-art-burger">
+          <img src="https://foodiswp.wowtheme7.com/wp-content/uploads/2026/07/burger2.png" alt="" loading="lazy">
+        </div>
+        <div class="flash-art flash-art-pizza">
+          <img src="https://foodiswp.wowtheme7.com/wp-content/uploads/2026/07/pizza-image2.png" alt="" loading="lazy">
+          <div class="off"><div><b>-30%</b><br><small>aujourd'hui</small></div></div>
+        </div>
+      </div>
+      <div class="flash-copy">
+        <span class="kicker" style="background:rgba(255,255,255,.1);color:var(--sun)">⚡ Offre flash du jour</span>
+        <h2 style="margin-top:14px">Menu Duo Braise<br><em>à -30 %</em></h2>
+        <p style="opacity:.75;max-width:420px">2 poulets braisés, 2 accompagnements et 2 boissons maison. Valable aujourd'hui seulement.</p>
+        <div class="timer" id="timer"><div><b id="th">00</b><small>Heures</small></div><div><b id="tm">00</b><small>Min</small></div><div><b id="ts">00</b><small>Sec</small></div></div>
+        <div class="flash-actions">
+          <span class="price" style="color:#fff;font-size:1.8rem">9 800 F <s style="font-size:1rem;opacity:.5;font-weight:600">14 000 F</s></span>
+          <button class="btn btn-primary pulse" data-add="duo">J'en profite →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS ===== -->
+<section style="padding-top:20px">
+  <div class="container" style="text-align:center">
+    <span class="kicker rv">⚙️ Comment ça marche</span>
+    <h2 class="rv" style="margin-top:12px">Commander, c'est <em>simple</em></h2>
+    <div class="steps" style="text-align:left">
+      <div class="step rv"><span class="n">01</span><div class="ic">📱</div><h4>Choisissez</h4><p>Parcourez le menu et ajoutez vos plats préférés au panier.</p></div>
+      <div class="step rv"><span class="n">02</span><div class="ic">💬</div><h4>Validez</h4><p>Envoyez votre commande sur WhatsApp en un clic.</p></div>
+      <div class="step rv"><span class="n">03</span><div class="ic">👨‍🍳</div><h4>On cuisine</h4><p>Nos chefs préparent tout à la minute, sur la braise.</p></div>
+      <div class="step rv"><span class="n">04</span><div class="ic">🛵</div><h4>On livre</h4><p>Payez à la réception, en espèces ou Mobile Money.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMBOS ===== -->
+<section style="padding-top:20px">
+  <div class="container">
+    <span class="kicker rv">👨‍👩‍👧 Formules</span>
+    <h2 class="rv" style="margin-top:12px">Menus à <em>partager</em></h2>
+    <div class="combos">
+      <div class="combo c1 rv"><h3>Formule Solo</h3><ul><li>1 burger au choix</li><li>Frites maison</li><li>1 boisson</li></ul><span class="price">5 500 F <s>6 800 F</s></span><button class="btn btn-primary" data-add="solo">Ajouter +</button><div class="img" data-e="🍔"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=70" alt=""></div></div>
+      <div class="combo c2 rv"><h3>Formule Famille</h3><ul><li>2 poulets braisés</li><li>1 grande pizza</li><li>4 boissons</li></ul><span class="price">22 000 F <s>27 500 F</s></span><button class="btn btn-primary" data-add="famille">Ajouter +</button><div class="img" data-e="🍕"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=70" alt=""></div></div>
+      <div class="combo c3 rv"><h3>Formule Bureau</h3><ul><li>5 plats du jour</li><li>5 jus maison</li><li>Livraison offerte</li></ul><span class="price">20 000 F <s>24 000 F</s></span><button class="btn btn-primary" data-add="bureau">Ajouter +</button><div class="img" data-e="🍛"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&q=70" alt=""></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AVIS ===== -->
+<section class="reviews">
+  <div class="container" style="text-align:center;margin-bottom:44px">
+    <span class="kicker rv">💛 Avis clients</span>
+    <h2 class="rv" style="margin-top:12px">Ils ont <em>adoré</em></h2>
+  </div>
+  <div class="rrow" id="r1"></div>
+  <div class="rrow rev" id="r2"></div>
+</section>
+
+<!-- ===== APP CTA ===== -->
+<section>
+  <div class="container">
+    <div class="appcta rv zoom">
+      <div>
+        <h2>Votre prochain repas est<br>à <em>2 clics</em>.</h2>
+        <p style="opacity:.9;margin:16px 0 26px;max-width:440px">Ajoutez La Braise à votre écran d'accueil et commandez comme dans une vraie application. -10 % sur votre première commande avec le code <b>BRAISE10</b>.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#menu" class="btn btn-light">Voir le menu →</a>
+          <a href="#" class="btn" style="background:var(--ink);color:#fff" id="waDirect">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="s-h">🔥 La Braise</div>
+        <div class="s-c"><span>Tout</span><span>Grill</span><span>Burgers</span></div>
+        <div class="s-g">
+          <div><div class="img" data-e="🍗"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=200&q=60" alt=""></div><p>Poulet braisé<br>4 500 F</p></div>
+          <div><div class="img" data-e="🍔"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=200&q=60" alt=""></div><p>Double Cheese<br>5 000 F</p></div>
+          <div><div class="img" data-e="🍕"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=200&q=60" alt=""></div><p>Margherita<br>5 500 F</p></div>
+          <div><div class="img" data-e="🐟"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200&q=60" alt=""></div><p>Poisson braisé<br>6 000 F</p></div>
+        </div>
+        <div class="s-btn">Voir le panier · 3 articles</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="padding-top:20px">
+  <div class="container" style="text-align:center">
+    <span class="kicker rv">❓ Questions fréquentes</span>
+    <h2 class="rv" style="margin-top:12px">On vous <em>répond</em></h2>
+    <div class="faq" id="faqList" style="text-align:left"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="fgrid">
+      <div><a href="#top" class="logo"><span class="flame"></span>La Braise</a><p style="font-size:.9rem">Cuisine au feu de bois, livrée chaude partout à Cotonou et Calavi.</p><div class="soc"><a href="#">FB</a><a href="#">IG</a><a href="#">TK</a><a href="#">WA</a></div></div>
+      <div><h5>Menu</h5><ul><li><a href="#menu">Grillades</a></li><li><a href="#menu">Burgers</a></li><li><a href="#menu">Pizzas</a></li><li><a href="#menu">Plats africains</a></li></ul></div>
+      <div><h5>Horaires</h5><ul><li>Lun – Ven : 11h – 23h</li><li>Sam – Dim : 12h – 00h</li><li>Livraison 7j/7</li></ul></div>
+      <div><h5>Contact</h5><ul><li>📍 Fidjrossè, Cotonou</li><li>📞 +229 01 00 00 00 00</li><li>✉️ commande@labraise.bj</li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 La Braise. Tous droits réservés.</span><span>Paiement : Espèces · MTN MoMo · Moov Money</span></div>
+  </div>
+</footer>
+
+<!-- cart bar -->
+<div class="cartbar" id="cartbar">
+  <div class="info"><span id="cbCount">0 article</span><b id="cbTotal">0 F</b></div>
+  <button class="btn btn-primary" id="cbOpen">Voir le panier →</button>
+</div>
+
+<!-- mobile tabbar -->
+<nav class="tabbar" id="tabbar">
+  <a href="#top" class="on" data-s="top"><span>🏠</span>Accueil</a>
+  <a href="#menu" data-s="menu"><span>🍽️</span>Menu</a>
+  <a href="#" class="mid" id="tabCart"><span>🛍️<em class="badge" id="tabCount" style="font-style:normal">0</em></span></a>
+  <a href="#livraison" data-s="livraison"><span>🛵</span>Livraison</a>
+  <a href="#offres" data-s="offres"><span>🎁</span>Offres</a>
+</nav>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- cart drawer -->
+<aside class="drawer" id="drawer">
+  <div class="dr-h"><h3>Mon panier</h3><button class="x" data-close>✕</button></div>
+  <div class="dr-items" id="drItems"></div>
+  <div class="dr-f" id="drFoot">
+    <div class="free" id="freeTxt"></div>
+    <div class="prog"><i id="freeBar"></i></div>
+    <div class="line"><span>Sous-total</span><span id="sub">0 F</span></div>
+    <div class="line"><span>Livraison</span><span id="fee">1 000 F</span></div>
+    <div class="line tot"><span>Total</span><span id="tot">0 F</span></div>
+    <button class="btn wa" id="checkout">💬 Commander sur WhatsApp</button>
+  </div>
+</aside>
+
+<!-- product sheet -->
+<div class="sheet" id="sheet">
+  <button class="x" data-close>✕</button>
+  <div class="img" id="shImg" data-e="🍽️"><img src="" alt=""></div>
+  <div class="sh-b">
+    <h3 id="shName"></h3>
+    <div class="meta"><span id="shRate"></span><span id="shTime"></span></div>
+    <p id="shDesc"></p>
+    <div class="opts" id="shOpts"></div>
+    <div class="sh-f">
+      <div class="qty"><button id="shMinus">−</button><span id="shQty">1</span><button id="shPlus">+</button></div>
+      <button class="btn btn-primary" id="shAdd">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
