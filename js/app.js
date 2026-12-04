@@ -1,4 +1,3 @@
-
 /* ======== CONFIG ======== */
 const WHATSAPP = "22900000000";   // 👉 ton numéro WhatsApp (indicatif + numéro, sans +)
 const FEE = 1000, FREE_FROM = 15000;
@@ -57,9 +56,19 @@ $('#search').oninput=e=>{q=e.target.value.toLowerCase().trim();renderGrid()};
 renderGrid();
 
 /* ======== HORIZONTAL ======== */
-$('#hsTrack').innerHTML=top5.map((id,k)=>{const p=P.find(x=>x.id===id);return`
- <div class="hcard" data-id="${p.id}">${box(p.i,p.e,'',900)}<span class="num">#${k+1}</span>
- <div class="hb"><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="price">${F(p.p)}</span><button class="add" data-quick="${p.id}">+</button></div></div></div>`}).join('');
+/* Services (cartes cliquables -> pages /services/) */
+$('#hsTrack').innerHTML=SERVICES.map((s,k)=>`
+ <a class="hcard svc" href="services/${s.slug}.html" data-title="${s.n}">${box(s.img,s.e,'',900)}
+  <span class="num">0${k+1}</span><span class="svc-tag">${s.e} ${s.label}</span>
+  <div class="hb"><h3>${s.n}</h3><p>${s.short}</p>
+   <div class="row"><span class="svc-from"><small>À partir de</small>${s.from.replace(/^Dès /,'')}</span><span class="svc-go">Découvrir <i>→</i></span></div></div></a>`).join('');
+
+/* Transition rideau vers les pages services */
+$$('.svc').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();$('#curtainTxt').textContent=a.dataset.title;$('#curtain').classList.add('in');
+  setTimeout(()=>location.href=a.getAttribute('href'),650);
+}));
+addEventListener('pageshow',()=>$('#curtain').classList.remove('in'));
 
 /* ======== SCENE ======== */
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -159,7 +168,7 @@ document.addEventListener('click',e=>{
   if(qk){e.stopPropagation();addToCart(+qk.dataset.quick,1,'',qk);qk.classList.add('ok');qk.textContent='✓';setTimeout(()=>{qk.classList.remove('ok');qk.textContent=qk.dataset.label||'+'},1000);return}
   const ad=e.target.closest('[data-add]');
   if(ad){addToCart(extras[ad.dataset.add].id,1,'',ad);return}
-  const card=e.target.closest('.card,.hcard');
+  const card=e.target.closest('.card');
   if(card)openSheet(+card.dataset.id);
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')hideAll()});
@@ -200,7 +209,7 @@ watch();
 function count(el){const end=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();(function s(t){const k=Math.min((t-t0)/1600,1);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(s)})(t0)}
 
 /* ======== SCROLL ======== */
-const hs=$('#top-ventes'),track=$('#hsTrack'),bar=$('#hsBar');
+const hs=$('#services'),track=$('#hsTrack'),bar=$('#hsBar');
 function sizeHS(){const extra=track.scrollWidth-innerWidth+innerWidth*.08;hs.style.height=(innerHeight+Math.max(0,extra))+'px'}
 const secs=['top','menu','livraison','offres'].map(id=>document.getElementById(id));
 function onScroll(){
@@ -214,6 +223,25 @@ function onScroll(){
 }
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
 addEventListener('resize',()=>{sizeHS();onScroll()});
+
+/* ======== FOOTER ======== */
+const foot=$('.site-footer');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){foot.classList.add('in');o.disconnect()}},{threshold:.1}).observe(foot);
+
+// Horaires du jour en surbrillance
+const today=new Date().getDay();
+$$('#fHours li[data-d]').forEach(li=>{if(li.dataset.d.split(',').includes(String(today)))li.classList.add('today')});
+
+// Top ventes cliquables (ouvre la fiche produit)
+$('#fTop').innerHTML=top5.slice(0,3).map(id=>{const p=P.find(x=>x.id===id);return`<div class="f-top" data-fid="${p.id}">${box(p.i,p.e,'',150)}<div><small>${F(p.p)}</small><h5>${p.n}</h5></div></div>`}).join('');
+bindImgs($('#fTop'));
+$('#fTop').onclick=e=>{const t=e.target.closest('[data-fid]');if(t)openSheet(+t.dataset.fid)};
+
+// Liens produits : filtrent le menu
+$$('.f-links a[data-cat]').forEach(a=>a.addEventListener('click',()=>{const b=$(`.cat[data-c="${a.dataset.cat}"]`);if(b)b.click()}));
+
+$('#fWa').onclick=e=>{e.preventDefault();window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour La Braise 👋')}`,'_blank')};
+$('#fYear').textContent=new Date().getFullYear();
 
 /* ======== START ======== */
 function start(){$('#loader').classList.add('out');document.body.classList.remove('lock');setTimeout(()=>hero.classList.add('go'),300);sizeHS();onScroll()}
