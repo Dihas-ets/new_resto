@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#771126">
+  <title>Commande à table — La Braise</title>
+  <meta name="description" content="Consultez le menu et commandez directement à votre table chez La Braise.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/table-order.css">
+</head>
+<body class="table-page">
+  <header class="table-topbar">
+    <a href="index.html" class="logo"><span class="flame"></span>La Braise</a>
+    <div class="table-number"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="tableLabel">Table</span></div>
+  </header>
+
+  <section class="table-entry" id="tableEntry" aria-labelledby="entryTitle">
+    <div class="entry-panel">
+      <h1 id="entryTitle">Scannez pour découvrir le menu</h1>
+      <img class="entry-qr" id="demoQr" alt="QR code pour ouvrir la table de démonstration">
+      <button class="btn btn-primary entry-cta" id="openDemo" type="button">
+        Ouvrir la démo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+      <p class="entry-caption">Table démo · Client démo</p>
+    </div>
+  </section>
+
+  <main class="table-main" id="tableMain" hidden>
+    <section class="table-welcome">
+      <div>
+        <span class="kicker"><i class="fa-solid fa-fire" aria-hidden="true"></i> Commande à table</span>
+        <h1>À table, <em>tous ensemble.</em></h1>
+        <p>Choisissez vos plats et envoyez votre commande à notre équipe.</p>
+      </div>
+      <form class="guest-form" id="guestForm">
+        <label for="guestName">Votre prénom</label>
+        <div class="guest-input">
+          <input id="guestName" name="name" maxlength="32" autocomplete="given-name" placeholder="Ex. Aïcha" required>
+          <button type="submit" class="btn btn-primary">Rejoindre</button>
+        </div>
+        <small id="guestStatus">Indiquez votre prénom pour commencer.</small>
+      </form>
+    </section>
+
+    <aside class="sync-notice" role="status">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      <p><b>Aperçu de commande</b> — les commandes sont conservées sur cet appareil. Pour que les clients de téléphones différents se voient et partagent la table en direct, une connexion serveur reste à configurer.</p>
+    </aside>
+
+    <section class="table-people" aria-labelledby="peopleTitle">
+      <div>
+        <span class="kicker">La tablée</span>
+        <h2 id="peopleTitle">Qui commande ?</h2>
+      </div>
+      <div class="people-list" id="peopleList"><span class="people-empty">Rejoignez la table pour apparaître ici.</span></div>
+    </section>
+
+    <section class="table-menu" id="menu">
+      <div class="table-section-head">
+        <div>
+          <span class="kicker"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Le menu</span>
+          <h2>Qu'est-ce qui vous <em>fait envie</em> ?</h2>
+        </div>
+        <label class="table-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Rechercher un plat…"></label>
+      </div>
+      <div class="table-categories" id="categories" aria-label="Catégories du menu"></div>
+      <div class="table-dishes" id="dishList" aria-live="polite"></div>
+    </section>
+
+    <section class="table-orders" aria-labelledby="ordersTitle">
+      <div class="table-section-head">
+        <div><span class="kicker"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Pour toute la table</span><h2 id="ordersTitle">Commandes envoyées</h2></div>
+        <span class="order-count" id="orderCount">0 commande</span>
+      </div>
+      <div class="orders-list" id="ordersList"><p class="orders-empty">Les commandes envoyées apparaîtront ici.</p></div>
+    </section>
+  </main>
+
+  <aside class="table-cart" id="cartPanel" aria-label="Votre commande" hidden>
+    <div class="cart-title">
+      <div><span class="kicker">Votre sélection</span><h2>Mon panier</h2></div>
+      <span class="cart-total" id="cartTotal">0 F</span>
+    </div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">Ajoutez un plat depuis le menu.</p></div>
+    <button class="btn btn-primary send-order" id="sendOrder" type="button" disabled><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Envoyer ma commande</button>
+    <small class="cart-hint">Votre commande sera envoyée au restaurant sur WhatsApp.</small>
+  </aside>
+  <div class="table-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/table-order.js"></script>
+</body>
+</html>
