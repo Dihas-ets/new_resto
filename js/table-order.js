@@ -1,5 +1,4 @@
 (() => {
-  const WHATSAPP = '22900000000';
   const categories = [
     ['all', 'Tout', 'fa-solid fa-fire'], ['grill', 'Grillades', 'fa-solid fa-drumstick-bite'],
     ['burger', 'Burgers', 'fa-solid fa-burger'], ['pizza', 'Pizzas', 'fa-solid fa-pizza-slice'],
@@ -7,18 +6,18 @@
     ['drink', 'Boissons', 'fa-solid fa-glass-water']
   ];
   const dishes = [
-    { id: 1, category: 'grill', name: 'Poulet braisé entier', price: 4500, description: 'Poulet mariné aux épices, braisé au feu de bois.', emoji: '🍗', image: 'photo-1598103442097-8b74394b95c6' },
-    { id: 2, category: 'grill', name: 'Brochettes de bœuf', price: 3500, description: 'Brochettes tendres, oignons grillés et sauce maison.', emoji: '🍢', image: 'photo-1529692236671-f1f6cf9683ba' },
-    { id: 3, category: 'grill', name: 'Côtelettes d’agneau', price: 7500, description: 'Agneau au romarin, légumes rôtis à la braise.', emoji: '🍖', image: 'photo-1514516345957-556ca7d90a29' },
-    { id: 4, category: 'burger', name: 'Burger La Braise', price: 4000, description: 'Steak minute, cheddar fumé et sauce maison.', emoji: '🍔', image: 'photo-1568901346375-23c9450c58cd' },
-    { id: 5, category: 'burger', name: 'Double Cheese', price: 5000, description: 'Double steak, double cheddar et cornichons.', emoji: '🍔', image: 'photo-1550547660-d9450f859349' },
-    { id: 6, category: 'burger', name: 'Chicken Crispy', price: 3800, description: 'Poulet croustillant, salade et mayo épicée.', emoji: '🍔', image: 'photo-1606755962773-d324e0a13086' },
+    { id: 1, category: 'grill', name: 'Poulet braisé entier', price: 4500, description: 'Poulet mariné aux épices, braisé au feu de bois.', emoji: '🍗', image: 'photo-1598103442097-8b74394b95c6', accompaniments: [{ id: 'alloco', name: 'Alloco', price: 1500 }, { id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'attieke', name: 'Attiéké', price: 1000 }, { id: 'riz', name: 'Riz', price: 1000 }] },
+    { id: 2, category: 'grill', name: 'Brochettes de bœuf', price: 3500, description: 'Brochettes tendres, oignons grillés et sauce maison.', emoji: '🍢', image: 'photo-1529692236671-f1f6cf9683ba', accompaniments: [{ id: 'alloco', name: 'Alloco', price: 1500 }, { id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'attieke', name: 'Attiéké', price: 1000 }, { id: 'riz', name: 'Riz', price: 1000 }] },
+    { id: 3, category: 'grill', name: 'Côtelettes d’agneau', price: 7500, description: 'Agneau au romarin, légumes rôtis à la braise.', emoji: '🍖', image: 'photo-1514516345957-556ca7d90a29', accompaniments: [{ id: 'legumes', name: 'Légumes grillés', price: 1000 }, { id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'attieke', name: 'Attiéké', price: 1000 }] },
+    { id: 4, category: 'burger', name: 'Burger La Braise', price: 4000, description: 'Steak minute, cheddar fumé et sauce maison.', emoji: '🍔', image: 'photo-1568901346375-23c9450c58cd', accompaniments: [{ id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'salade', name: 'Salade fraîche', price: 1000 }] },
+    { id: 5, category: 'burger', name: 'Double Cheese', price: 5000, description: 'Double steak, double cheddar et cornichons.', emoji: '🍔', image: 'photo-1550547660-d9450f859349', accompaniments: [{ id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'salade', name: 'Salade fraîche', price: 1000 }] },
+    { id: 6, category: 'burger', name: 'Chicken Crispy', price: 3800, description: 'Poulet croustillant, salade et mayo épicée.', emoji: '🍔', image: 'photo-1606755962773-d324e0a13086', accompaniments: [{ id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'salade', name: 'Salade fraîche', price: 1000 }] },
     { id: 7, category: 'burger', name: 'Frites maison', price: 1500, description: 'Pommes de terre fraîches, double cuisson.', emoji: '🍟', image: 'photo-1573080496219-bb080dd4f877' },
     { id: 8, category: 'pizza', name: 'Pizza Margherita', price: 5500, description: 'Tomate, mozzarella et basilic, cuite au feu de bois.', emoji: '🍕', image: 'photo-1574071318508-1cdbab80d002' },
     { id: 9, category: 'pizza', name: 'Pizza Pepperoni', price: 6500, description: 'Pepperoni généreux, mozzarella et origan.', emoji: '🍕', image: 'photo-1628840042765-356cda07504e' },
-    { id: 10, category: 'afri', name: 'Poisson braisé & attiéké', price: 6000, description: 'Bar braisé, attiéké, oignons, tomates et piment.', emoji: '🐟', image: 'photo-1519708227418-c8fd9a32b7a2' },
+    { id: 10, category: 'afri', name: 'Poisson braisé & attiéké', price: 6000, description: 'Bar braisé, attiéké, oignons, tomates et piment.', emoji: '🐟', image: 'photo-1519708227418-c8fd9a32b7a2', accompaniments: [{ id: 'alloco', name: 'Alloco', price: 1500 }, { id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'riz', name: 'Riz', price: 1000 }] },
     { id: 11, category: 'afri', name: 'Riz jollof au poulet', price: 4000, description: 'Riz parfumé aux épices, accompagné de poulet grillé.', emoji: '🍛', image: 'photo-1604329760661-e71dc83f8f26' },
-    { id: 12, category: 'afri', name: 'Alloco poulet', price: 3500, description: 'Bananes plantains, poulet et sauce tomate pimentée.', emoji: '🍌', image: 'photo-1626082927389-6cd097cdc6ec' },
+    { id: 12, category: 'afri', name: 'Alloco poulet', price: 3500, description: 'Bananes plantains, poulet et sauce tomate pimentée.', emoji: '🍌', image: 'photo-1626082927389-6cd097cdc6ec', accompaniments: [{ id: 'frites', name: 'Frites maison', price: 1500 }, { id: 'riz', name: 'Riz', price: 1000 }, { id: 'attieke', name: 'Attiéké', price: 1000 }] },
     { id: 13, category: 'dessert', name: 'Moelleux chocolat', price: 2500, description: 'Cœur coulant et boule de glace vanille.', emoji: '🍫', image: 'photo-1606313564200-e75d5e30476c' },
     { id: 14, category: 'dessert', name: 'Crêpes gourmandes', price: 2000, description: 'Crêpes maison au chocolat ou caramel.', emoji: '🥞', image: 'photo-1519676867240-f03562e64548' },
     { id: 15, category: 'drink', name: 'Bissap maison', price: 1000, description: 'Jus d’hibiscus frais, menthe et gingembre.', emoji: '🥤', image: 'photo-1600271886742-f049cd451bba' },
@@ -27,7 +26,11 @@
   const params = new URLSearchParams(location.search);
   let table = (params.get('table') || '').trim().slice(0, 32);
   const tableEntry = document.querySelector('#tableEntry');
+  const tableHero = document.querySelector('#tableHero');
   const tableMain = document.querySelector('#tableMain');
+  const mobileNav = document.querySelector('#mobileNav');
+  const mobileOrdersCount = document.querySelector('#mobileOrdersCount');
+  const mobileCartCount = document.querySelector('#mobileCartCount');
   const cartPanel = document.querySelector('#cartPanel');
   const demoQr = document.querySelector('#demoQr');
   const openDemo = document.querySelector('#openDemo');
@@ -39,7 +42,24 @@
   const dishList = document.querySelector('#dishList');
   const cartItems = document.querySelector('#cartItems');
   const cartTotal = document.querySelector('#cartTotal');
+  const cartCount = document.querySelector('#cartCount');
+  const cartItemCount = document.querySelector('#cartItemCount');
+  const cartToggle = document.querySelector('#cartToggle');
+  const cartDetails = document.querySelector('#cartDetails');
+  const closeCart = document.querySelector('#closeCart');
   const sendOrder = document.querySelector('#sendOrder');
+  const dishDialog = document.querySelector('#dishDialog');
+  const detailImageWrap = document.querySelector('#detailImageWrap');
+  const detailImage = document.querySelector('#detailImage');
+  const detailEmoji = document.querySelector('#detailEmoji');
+  const detailCategory = document.querySelector('#detailCategory');
+  const detailTitle = document.querySelector('#detailTitle');
+  const detailDescription = document.querySelector('#detailDescription');
+  const accompanimentGroup = document.querySelector('#accompanimentGroup');
+  const accompanimentOptions = document.querySelector('#accompanimentOptions');
+  const detailQuantity = document.querySelector('#detailQuantity');
+  const detailAdd = document.querySelector('#detailAdd');
+  const closeDish = document.querySelector('#closeDish');
   const peopleList = document.querySelector('#peopleList');
   const ordersList = document.querySelector('#ordersList');
   const orderCount = document.querySelector('#orderCount');
@@ -48,7 +68,10 @@
   let guestKey = 'lb_table_guest_unknown';
   const money = amount => `${amount.toLocaleString('fr-FR')} F`;
   let activeCategory = 'all';
-  let cart = {};
+  let cart = [];
+  let selectedDish;
+  let selectedAccompaniments = [];
+  let selectedQuantity = 1;
   let state;
   let guestId;
   let guestName = '';
@@ -104,40 +127,48 @@
       `${dish.name} ${dish.description}`.toLocaleLowerCase('fr').includes(query)
     );
     dishList.innerHTML = visible.length ? visible.map((dish, index) => `
-      <article class="dish-card" style="animation-delay:${Math.min(index, 7) * 0.06}s">
+      <article class="dish-card" data-dish="${dish.id}" style="animation-delay:${Math.min(index, 7) * 0.06}s">
         <div class="dish-visual" data-emoji="${dish.emoji}">
           <img loading="lazy" src="https://images.unsplash.com/${dish.image}?w=700&q=80" alt="${dish.name}" onerror="this.parentElement.classList.add('image-fallback');this.remove()">
-          <span class="dish-index">#${String(dish.id).padStart(2, '0')}</span>
-          <span class="dish-emoji" aria-hidden="true">${dish.emoji}</span>
           <span class="dish-price">${money(dish.price)}</span>
         </div>
         <div class="dish-body">
           <span class="dish-category">${categories.find(category => category[0] === dish.category)[1]}</span>
           <h3>${dish.name}</h3><p>${dish.description}</p>
-          <button class="dish-add" type="button" data-add="${dish.id}" aria-label="Ajouter ${dish.name} au panier"><span>Ajouter au panier</span><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <button class="dish-add" type="button" data-detail="${dish.id}" aria-label="Voir les détails de ${dish.name}"><span>Voir le plat</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
       </article>`).join('') : '<p class="dish-empty">Aucun plat ne correspond à votre recherche.</p>';
   }
 
   function renderCart() {
-    const entries = Object.entries(cart).filter(([, quantity]) => quantity > 0);
-    const total = entries.reduce((sum, [id, quantity]) => {
-      const dish = dishes.find(item => item.id === Number(id));
-      return sum + dish.price * quantity;
+    const entries = cart.filter(line => line.quantity > 0);
+    const count = entries.reduce((sum, line) => sum + line.quantity, 0);
+    const total = entries.reduce((sum, line) => {
+      const dish = dishes.find(item => item.id === line.dishId);
+      const accompanimentsTotal = line.accompaniments.reduce((subtotal, option) => subtotal + option.price, 0);
+      return sum + (dish.price + accompanimentsTotal) * line.quantity;
     }, 0);
+    cartCount.textContent = count;
+    cartCount.hidden = count === 0;
+    mobileCartCount.textContent = count;
+    mobileCartCount.hidden = count === 0;
+    cartItemCount.textContent = `${count} article${count === 1 ? '' : 's'}`;
     cartTotal.textContent = money(total);
     sendOrder.disabled = entries.length === 0 || !guestId;
-    cartItems.innerHTML = entries.length ? entries.map(([id, quantity]) => {
-      const dish = dishes.find(item => item.id === Number(id));
+    cartItems.innerHTML = entries.length ? entries.map(line => {
+      const dish = dishes.find(item => item.id === line.dishId);
+      const accompaniments = line.accompaniments.map(option => escapeHtml(option.name)).join(', ');
+      const unitPrice = dish.price + line.accompaniments.reduce((subtotal, option) => subtotal + option.price, 0);
       return `<div class="cart-line">
-        <span class="cart-line-name">${dish.name}</span><span>${money(dish.price * quantity)}</span>
+        <span class="cart-line-name">${dish.name}${accompaniments ? `<small>+ ${accompaniments}</small>` : ''}</span>
+        <span class="cart-line-price">${money(unitPrice * line.quantity)}</span>
         <div class="cart-line-controls" aria-label="Quantité de ${dish.name}">
-          <button type="button" data-change="-1" data-id="${dish.id}" aria-label="Retirer un ${dish.name}">−</button>
-          <span>${quantity}</span>
-          <button type="button" data-change="1" data-id="${dish.id}" aria-label="Ajouter un ${dish.name}">+</button>
+          <button type="button" data-change="-1" data-key="${line.key}" aria-label="Retirer un ${dish.name}">−</button>
+          <span>${line.quantity}</span>
+          <button type="button" data-change="1" data-key="${line.key}" aria-label="Ajouter un ${dish.name}">+</button>
         </div>
       </div>`;
-    }).join('') : '<p class="cart-empty">Ajoutez un plat depuis le menu.</p>';
+    }).join('') : '<p class="cart-empty">Votre panier est vide.</p>';
   }
 
   function renderPeople() {
@@ -150,17 +181,66 @@
   }
 
   function renderOrders() {
-    orderCount.textContent = `${state.orders.length} commande${state.orders.length === 1 ? '' : 's'}`;
+    orderCount.textContent = state.orders.length;
+    mobileOrdersCount.textContent = state.orders.length;
+    mobileOrdersCount.hidden = state.orders.length === 0;
     ordersList.innerHTML = state.orders.length ? [...state.orders].reverse().map(order => {
-      const lines = order.items.map(item => `${item.quantity} × ${escapeHtml(item.name)}`).join(' · ');
-      return `<article class="order-card"><div><h3>${escapeHtml(order.name)}</h3><p>${lines}</p></div><b>${money(order.total)}</b></article>`;
-    }).join('') : '<p class="orders-empty">Les commandes envoyées apparaîtront ici.</p>';
+      const accompaniments = item => (item.accompaniments || (item.accompaniment ? [{ name: item.accompaniment }] : []))
+        .map(option => escapeHtml(option.name)).join(', ');
+      const lines = order.items.map(item => `${item.quantity} × ${escapeHtml(item.name)}${accompaniments(item) ? ` (+ ${accompaniments(item)})` : ''}`).join(' · ');
+      const canCancel = order.guestId === guestId || (!order.guestId && order.name === guestName);
+      return `<article class="order-card">
+        <div class="order-card-copy"><h3>${escapeHtml(order.name)}</h3><p>${lines}</p></div>
+        <div class="order-card-actions"><b>${money(order.total)}</b>
+          ${canCancel ? `<button class="order-cancel" type="button" data-cancel-order="${escapeHtml(order.id)}">Annuler</button>` : ''}
+        </div>
+      </article>`;
+    }).join('') : '<p class="orders-empty">Aucune commande pour le moment.</p>';
   }
 
   function render() {
     renderPeople();
     renderOrders();
     renderCart();
+  }
+
+  function updateDetailPrice() {
+    const accompanimentsTotal = selectedAccompaniments.reduce((sum, option) => sum + option.price, 0);
+    detailQuantity.textContent = selectedQuantity;
+    detailAdd.textContent = `Ajouter · ${money((selectedDish.price + accompanimentsTotal) * selectedQuantity)}`;
+  }
+
+  function openDish(id) {
+    selectedDish = dishes.find(dish => dish.id === id);
+    if (!selectedDish) return;
+    selectedAccompaniments = [];
+    selectedQuantity = 1;
+    detailImageWrap.classList.remove('image-fallback');
+    detailImage.src = `https://images.unsplash.com/${selectedDish.image}?w=900&q=85`;
+    detailImage.alt = selectedDish.name;
+    detailEmoji.textContent = selectedDish.emoji;
+    detailCategory.textContent = categories.find(category => category[0] === selectedDish.category)[1];
+    detailTitle.textContent = selectedDish.name;
+    detailDescription.textContent = selectedDish.description;
+    accompanimentGroup.hidden = !selectedDish.accompaniments || selectedDish.accompaniments.length === 0;
+    accompanimentOptions.innerHTML = (selectedDish.accompaniments || []).map(option => `
+        <label class="accompaniment-option"><input type="checkbox" name="accompaniment" value="${option.id}"><span>${option.name}<small>+ ${money(option.price)}</small></span></label>
+      `).join('');
+    updateDetailPrice();
+    dishDialog.hidden = false;
+    document.body.classList.add('lock');
+    closeDish.focus();
+  }
+
+  function closeDishDialog() {
+    dishDialog.hidden = true;
+    document.body.classList.remove('lock');
+  }
+
+  function setCartOpen(open) {
+    cartDetails.hidden = !open;
+    cartPanel.classList.toggle('is-open', open);
+    cartToggle.setAttribute('aria-expanded', String(open));
   }
 
   function showToast(message) {
@@ -186,8 +266,10 @@
   if (table) {
     setTable(table);
     tableEntry.hidden = true;
+    tableHero.hidden = false;
     tableMain.hidden = false;
     cartPanel.hidden = false;
+    mobileNav.hidden = false;
   } else {
     tableLabel.textContent = 'Démo';
     guestStatus.textContent = 'Votre prénom démo sera ajouté automatiquement à la table.';
@@ -227,8 +309,10 @@
   function startDemoTable() {
     setTable('DEMO');
     tableEntry.hidden = true;
+    tableHero.hidden = false;
     tableMain.hidden = false;
     cartPanel.hidden = false;
+    mobileNav.hidden = false;
     state = loadState();
     restoreGuest();
     guestName = 'Client démo';
@@ -237,7 +321,6 @@
     if (saveState()) {
       guestStatus.textContent = 'Vous découvrez le menu en tant que Client démo.';
       render();
-      document.querySelector('#menu').scrollIntoView({ behavior: 'smooth' });
     }
   }
   openDemo.addEventListener('click', startDemoTable);
@@ -265,25 +348,91 @@
     renderDishes();
   });
   document.querySelector('#searchInput').addEventListener('input', renderDishes);
-  dishList.addEventListener('click', event => {
-    const button = event.target.closest('[data-add]');
+  mobileNav.addEventListener('click', event => {
+    const button = event.target.closest('[data-screen]');
     if (!button) return;
+    const screen = button.dataset.screen;
+    tableMain.dataset.activeScreen = screen;
+    mobileNav.querySelectorAll('[data-screen]').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    setCartOpen(screen === 'cart');
+    const destinations = {
+      menu: document.querySelector('#menu'),
+      orders: document.querySelector('#ordersTitle'),
+      cart: cartPanel,
+      table: document.querySelector('.table-welcome')
+    };
+    destinations[screen].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  dishList.addEventListener('click', event => {
+    const card = event.target.closest('[data-dish]');
+    if (!card) return;
+    openDish(Number(card.dataset.dish));
+  });
+  detailImage.addEventListener('error', () => detailImageWrap.classList.add('image-fallback'));
+  closeDish.addEventListener('click', closeDishDialog);
+  dishDialog.addEventListener('click', event => {
+    if (event.target === dishDialog) closeDishDialog();
+  });
+  accompanimentOptions.addEventListener('change', event => {
+    if (event.target.name !== 'accompaniment') return;
+    const choice = (selectedDish.accompaniments || []).find(option => option.id === event.target.value);
+    if (!choice) return;
+    if (event.target.checked) selectedAccompaniments.push(choice);
+    else selectedAccompaniments = selectedAccompaniments.filter(option => option.id !== choice.id);
+    updateDetailPrice();
+  });
+  document.querySelector('#detailMinus').addEventListener('click', () => {
+    if (selectedQuantity > 1) selectedQuantity--;
+    updateDetailPrice();
+  });
+  document.querySelector('#detailPlus').addEventListener('click', () => {
+    selectedQuantity++;
+    updateDetailPrice();
+  });
+  detailAdd.addEventListener('click', () => {
     if (!guestId || !state.guests[guestId]) {
+      closeDishDialog();
       guestNameInput.focus();
       showToast('Indiquez votre prénom pour commencer.');
       return;
     }
-    const id = button.dataset.add;
-    cart[id] = (cart[id] || 0) + 1;
+    const accompaniments = (selectedDish.accompaniments || [])
+      .filter(option => selectedAccompaniments.some(selected => selected.id === option.id));
+    const key = `${selectedDish.id}:${accompaniments.map(option => option.id).sort().join('+') || 'none'}`;
+    const existing = cart.find(line => line.key === key);
+    if (existing) {
+      existing.quantity += selectedQuantity;
+    } else {
+      cart.push({
+        key,
+        dishId: selectedDish.id,
+        quantity: selectedQuantity,
+        accompaniments
+      });
+    }
+    closeDishDialog();
     renderCart();
-    showToast('Plat ajouté à votre sélection.');
+    showToast('Plat ajouté au panier.');
+  });
+  cartToggle.addEventListener('click', () => setCartOpen(cartDetails.hidden));
+  closeCart.addEventListener('click', () => setCartOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (!dishDialog.hidden) closeDishDialog();
+    setCartOpen(false);
   });
   cartItems.addEventListener('click', event => {
     const button = event.target.closest('[data-change]');
     if (!button) return;
-    const id = button.dataset.id;
-    cart[id] = (cart[id] || 0) + Number(button.dataset.change);
-    if (cart[id] <= 0) delete cart[id];
+    const line = cart.find(item => item.key === button.dataset.key);
+    if (!line) return;
+    line.quantity += Number(button.dataset.change);
+    if (line.quantity <= 0) cart = cart.filter(item => item !== line);
     renderCart();
   });
 
@@ -292,24 +441,52 @@
       showToast('Indiquez votre prénom pour envoyer la commande.');
       return;
     }
-    const items = Object.entries(cart).filter(([, quantity]) => quantity > 0).map(([id, quantity]) => {
-      const dish = dishes.find(item => item.id === Number(id));
-      return { id: dish.id, name: dish.name, quantity, unitPrice: dish.price };
+    const items = cart.filter(line => line.quantity > 0).map(line => {
+      const dish = dishes.find(item => item.id === line.dishId);
+      const accompanimentPrice = line.accompaniments.reduce((sum, option) => sum + option.price, 0);
+      return {
+        id: dish.id,
+        name: dish.name,
+        quantity: line.quantity,
+        basePrice: dish.price,
+        accompanimentPrice,
+        unitPrice: dish.price + accompanimentPrice,
+        accompaniments: line.accompaniments,
+        accompaniment: line.accompaniments.map(option => option.name).join(', ')
+      };
     });
     if (!items.length) return;
     const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-    const order = { id: newId(), name: guestName, items, total, createdAt: new Date().toISOString() };
+    const order = { id: newId(), guestId, name: guestName, items, total, createdAt: new Date().toISOString() };
     state.orders.push(order);
     if (!saveState()) {
       state.orders.pop();
       return;
     }
-    const lines = items.map(item => `• ${item.quantity} × ${item.name} — ${money(item.unitPrice * item.quantity)}`).join('\n');
-    const message = `Bonjour La Braise 👋\nCommande à table ${table}\nClient : ${guestName}\n\n${lines}\n\nTotal : ${money(total)}`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    cart = {};
+    cart = [];
+    setCartOpen(false);
     render();
     showToast('Commande enregistrée pour cette table.');
+  });
+
+  ordersList.addEventListener('click', event => {
+    const button = event.target.closest('[data-cancel-order]');
+    if (!button) return;
+    const index = state.orders.findIndex(order => order.id === button.dataset.cancelOrder);
+    if (index < 0) return;
+    const order = state.orders[index];
+    const canCancel = order.guestId === guestId || (!order.guestId && order.name === guestName);
+    if (!canCancel) return;
+    if (!window.confirm(`Annuler votre commande de ${money(order.total)} ?`)) return;
+    state.orders.splice(index, 1);
+    if (!saveState()) {
+      state.orders.splice(index, 0, order);
+      renderOrders();
+      showToast('Impossible d’annuler la commande.');
+      return;
+    }
+    renderOrders();
+    showToast('Commande annulée.');
   });
 
   window.addEventListener('storage', event => {

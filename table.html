@@ -18,6 +18,12 @@
     <div class="table-number"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="tableLabel">Table</span></div>
   </header>
 
+  <section class="table-hero" id="tableHero" aria-label="Restaurant La Braise" hidden>
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=85" alt="">
+    <div class="table-hero-shade"></div>
+    <div class="table-hero-copy"><span>LA BRAISE · COTONOU</span><h1>Le goût du feu, le plaisir de la table.</h1></div>
+  </section>
+
   <section class="table-entry" id="tableEntry" aria-labelledby="entryTitle">
     <div class="entry-panel">
       <h1 id="entryTitle">Scannez pour découvrir le menu</h1>
@@ -29,66 +35,100 @@
     </div>
   </section>
 
-  <main class="table-main" id="tableMain" hidden>
-    <section class="table-welcome">
-      <div>
-        <span class="kicker"><i class="fa-solid fa-fire" aria-hidden="true"></i> Commande à table</span>
-        <h1>À table, <em>tous ensemble.</em></h1>
-        <p>Choisissez vos plats et envoyez votre commande à notre équipe.</p>
-      </div>
-      <form class="guest-form" id="guestForm">
-        <label for="guestName">Votre prénom</label>
-        <div class="guest-input">
-          <input id="guestName" name="name" maxlength="32" autocomplete="given-name" placeholder="Ex. Aïcha" required>
-          <button type="submit" class="btn btn-primary">Rejoindre</button>
+  <main class="table-main" id="tableMain" data-active-screen="menu" hidden>
+    <div class="table-layout">
+      <section class="table-menu" id="menu" data-screen-content="menu">
+        <div class="table-menu-tools">
+          <div class="table-section-head">
+            <div>
+              <span class="kicker"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Le menu</span>
+              <h2>Nos plats</h2>
+            </div>
+            <label class="table-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Rechercher un plat…"></label>
+          </div>
+          <div class="table-categories" id="categories" aria-label="Catégories du menu"></div>
         </div>
-        <small id="guestStatus">Indiquez votre prénom pour commencer.</small>
-      </form>
-    </section>
+        <div class="table-dishes" id="dishList" aria-live="polite"></div>
+      </section>
 
-    <aside class="sync-notice" role="status">
-      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-      <p><b>Aperçu de commande</b> — les commandes sont conservées sur cet appareil. Pour que les clients de téléphones différents se voient et partagent la table en direct, une connexion serveur reste à configurer.</p>
-    </aside>
+      <aside class="table-sidebar" aria-label="Votre table">
+        <section class="table-welcome" data-screen-content="table">
+          <div class="sidebar-title"><i class="fa-solid fa-user" aria-hidden="true"></i><h2>Votre table</h2></div>
+          <form class="guest-form" id="guestForm">
+            <label for="guestName">Votre prénom</label>
+            <div class="guest-input">
+              <input id="guestName" name="name" maxlength="32" autocomplete="given-name" placeholder="Ex. Aïcha" required>
+              <button type="submit" class="btn btn-primary">Rejoindre</button>
+            </div>
+            <small id="guestStatus">Indiquez votre prénom pour commencer.</small>
+          </form>
+        </section>
 
-    <section class="table-people" aria-labelledby="peopleTitle">
-      <div>
-        <span class="kicker">La tablée</span>
-        <h2 id="peopleTitle">Qui commande ?</h2>
-      </div>
-      <div class="people-list" id="peopleList"><span class="people-empty">Rejoignez la table pour apparaître ici.</span></div>
-    </section>
+        <aside class="sync-notice" role="status" data-screen-content="table">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <p><b>Mode aperçu</b> — commandes enregistrées sur cet appareil.</p>
+        </aside>
 
-    <section class="table-menu" id="menu">
-      <div class="table-section-head">
-        <div>
-          <span class="kicker"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Le menu</span>
-          <h2>Qu'est-ce qui vous <em>fait envie</em> ?</h2>
-        </div>
-        <label class="table-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Rechercher un plat…"></label>
-      </div>
-      <div class="table-categories" id="categories" aria-label="Catégories du menu"></div>
-      <div class="table-dishes" id="dishList" aria-live="polite"></div>
-    </section>
+        <section class="table-people" aria-labelledby="peopleTitle" data-screen-content="table">
+          <div class="sidebar-title"><i class="fa-solid fa-users" aria-hidden="true"></i><h2 id="peopleTitle">À votre table</h2></div>
+          <div class="people-list" id="peopleList"><span class="people-empty">Aucun invité pour le moment.</span></div>
+        </section>
 
-    <section class="table-orders" aria-labelledby="ordersTitle">
-      <div class="table-section-head">
-        <div><span class="kicker"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Pour toute la table</span><h2 id="ordersTitle">Commandes envoyées</h2></div>
-        <span class="order-count" id="orderCount">0 commande</span>
-      </div>
-      <div class="orders-list" id="ordersList"><p class="orders-empty">Les commandes envoyées apparaîtront ici.</p></div>
-    </section>
+        <section class="table-orders" aria-labelledby="ordersTitle" data-screen-content="orders">
+          <div class="sidebar-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i><h2 id="ordersTitle">Commandes à la table</h2><span class="order-count" id="orderCount">0</span></div>
+          <div class="orders-list" id="ordersList"><p class="orders-empty">Aucune commande pour le moment.</p></div>
+        </section>
+
+        <aside class="table-cart" id="cartPanel" aria-label="Votre commande" data-screen-content="cart" hidden>
+          <button class="cart-summary" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartDetails">
+            <span class="cart-summary-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><b id="cartCount">0</b></span>
+            <span class="cart-summary-copy"><strong>Mon panier</strong><small id="cartItemCount">0 article</small></span>
+            <span class="cart-total" id="cartTotal">0 F</span>
+            <i class="fa-solid fa-chevron-up cart-summary-arrow" aria-hidden="true"></i>
+          </button>
+          <div class="cart-details" id="cartDetails" hidden>
+            <div class="cart-details-head"><strong>Votre sélection</strong><button id="closeCart" type="button" aria-label="Fermer le panier"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+            <div class="cart-items" id="cartItems"><p class="cart-empty">Votre panier est vide.</p></div>
+            <button class="btn btn-primary send-order" id="sendOrder" type="button" disabled><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Valider la commande</button>
+          </div>
+        </aside>
+      </aside>
+    </div>
   </main>
 
-  <aside class="table-cart" id="cartPanel" aria-label="Votre commande" hidden>
-    <div class="cart-title">
-      <div><span class="kicker">Votre sélection</span><h2>Mon panier</h2></div>
-      <span class="cart-total" id="cartTotal">0 F</span>
-    </div>
-    <div class="cart-items" id="cartItems"><p class="cart-empty">Ajoutez un plat depuis le menu.</p></div>
-    <button class="btn btn-primary send-order" id="sendOrder" type="button" disabled><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Envoyer ma commande</button>
-    <small class="cart-hint">Votre commande sera envoyée au restaurant sur WhatsApp.</small>
-  </aside>
+  <nav class="table-bottom-nav" id="mobileNav" aria-label="Navigation de la commande" hidden>
+    <button type="button" data-screen="menu" class="active" aria-current="page"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Carte</span></button>
+    <button type="button" data-screen="orders"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>Commandes</span><b id="mobileOrdersCount">0</b></button>
+    <button type="button" data-screen="cart"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>Panier</span><b id="mobileCartCount">0</b></button>
+    <button type="button" data-screen="table"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Table</span></button>
+  </nav>
+
+  <div class="dish-dialog-overlay" id="dishDialog" hidden>
+    <section class="dish-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="dish-dialog-close" id="closeDish" type="button" aria-label="Fermer les détails"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="detail-image" id="detailImageWrap">
+        <img id="detailImage" alt="">
+        <span id="detailEmoji" aria-hidden="true"></span>
+      </div>
+      <div class="detail-content">
+        <span class="detail-category" id="detailCategory"></span>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-description" id="detailDescription"></p>
+        <fieldset class="accompaniment-group" id="accompanimentGroup">
+          <legend>Accompagnements <small>— choisissez-en plusieurs</small></legend>
+          <div class="accompaniment-options" id="accompanimentOptions"></div>
+        </fieldset>
+        <div class="detail-footer">
+          <div class="detail-quantity" aria-label="Quantité">
+            <button id="detailMinus" type="button" aria-label="Retirer un plat">−</button>
+            <span id="detailQuantity">1</span>
+            <button id="detailPlus" type="button" aria-label="Ajouter un plat">+</button>
+          </div>
+          <button class="btn btn-primary detail-add" id="detailAdd" type="button">Ajouter · 0 F</button>
+        </div>
+      </div>
+    </section>
+  </div>
   <div class="table-toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/table-order.js"></script>
