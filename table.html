@@ -26,8 +26,21 @@
 
   <section class="table-entry" id="tableEntry" aria-labelledby="entryTitle">
     <div class="entry-panel">
-      <h1 id="entryTitle">Scannez pour découvrir le menu</h1>
-      <img class="entry-qr" id="demoQr" alt="QR code pour ouvrir la table de démonstration">
+      <h1 id="entryTitle">Scannez le QR de votre table</h1>
+      <div class="entry-scanner" id="scannerFrame">
+        <video id="scannerVideo" autoplay muted playsinline aria-label="Aperçu de la caméra pour scanner un QR code"></video>
+        <div class="entry-scanner-guide" aria-hidden="true">
+          <i class="fa-solid fa-camera"></i>
+          <span>Le cadre de scan apparaîtra ici</span>
+        </div>
+      </div>
+      <button class="btn btn-light entry-cta" id="startScanner" type="button">
+        <i class="fa-solid fa-camera" aria-hidden="true"></i> Activer la caméra
+      </button>
+      <button class="btn btn-light entry-cta" id="stopScanner" type="button" hidden>
+        Arrêter le scan
+      </button>
+      <p class="entry-scanner-status" id="scannerStatus" role="status">Autorisez la caméra puis placez le QR code de la table dans le cadre.</p>
       <button class="btn btn-primary entry-cta" id="openDemo" type="button">
         Ouvrir la démo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       </button>

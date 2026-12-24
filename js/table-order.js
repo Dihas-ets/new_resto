@@ -32,7 +32,11 @@
   const mobileOrdersCount = document.querySelector('#mobileOrdersCount');
   const mobileCartCount = document.querySelector('#mobileCartCount');
   const cartPanel = document.querySelector('#cartPanel');
-  const demoQr = document.querySelector('#demoQr');
+  const scannerFrame = document.querySelector('#scannerFrame');
+  const scannerVideo = document.querySelector('#scannerVideo');
+  const scannerStatus = document.querySelector('#scannerStatus');
+  const startScanner = document.querySelector('#startScanner');
+  const stopScanner = document.querySelector('#stopScanner');
   const openDemo = document.querySelector('#openDemo');
   const tableLabel = document.querySelector('#tableLabel');
   const guestForm = document.querySelector('#guestForm');
@@ -76,6 +80,10 @@
   let guestId;
   let guestName = '';
   let toastTimer;
+  let scannerStream;
+  let scannerRunning = false;
+  let scannerTimer;
+  let qrDetector;
 
   function loadState() {
     try {
@@ -263,6 +271,96 @@
     tableLabel.textContent = table === 'DEMO' ? 'Table démo' : `Table ${table}`;
   }
 
+  function stopCameraScanner() {
+    scannerRunning = false;
+    clearTimeout(scannerTimer);
+    if (scannerStream) scannerStream.getTracks().forEach(track => track.stop());
+    scannerStream = null;
+    qrDetector = null;
+    scannerVideo.srcObject = null;
+    scannerFrame.classList.remove('is-active');
+    startScanner.hidden = false;
+    stopScanner.hidden = true;
+  }
+
+  function openScannedTable(value) {
+    let scannedUrl;
+    try {
+      scannedUrl = new URL(value, location.href);
+    } catch (error) {
+      scannerStatus.textContent = 'Ce QR code ne contient pas une adresse de table valide.';
+      return;
+    }
+    const scannedTable = (scannedUrl.searchParams.get('table') || '').trim().slice(0, 32);
+    if (scannedUrl.origin !== location.origin || scannedUrl.pathname !== location.pathname || !scannedTable) {
+      scannerStatus.textContent = 'Ce QR code ne correspond pas à une table de ce restaurant.';
+      return;
+    }
+    const targetUrl = new URL(location.href);
+    targetUrl.search = '';
+    targetUrl.searchParams.set('table', scannedTable);
+    location.assign(targetUrl.href);
+  }
+
+  async function scanForQr() {
+    if (!scannerRunning) return;
+    try {
+      if (scannerVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        const codes = await qrDetector.detect(scannerVideo);
+        if (!scannerRunning) return;
+        if (codes.length) {
+          const value = codes[0].rawValue;
+          stopCameraScanner();
+          openScannedTable(value);
+          return;
+        }
+      }
+      scannerTimer = setTimeout(scanForQr, 250);
+    } catch (error) {
+      stopCameraScanner();
+      scannerStatus.textContent = 'Le scan a échoué. Vérifiez la caméra puis réessayez.';
+      console.error('Lecture du QR code impossible.', error);
+    }
+  }
+
+  async function startCameraScanner() {
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+      scannerStatus.textContent = 'La caméra nécessite une page sécurisée en HTTPS ou localhost.';
+      return;
+    }
+    if (typeof window.BarcodeDetector !== 'function' ||
+        typeof window.BarcodeDetector.getSupportedFormats !== 'function') {
+      scannerStatus.textContent = 'Le scan caméra n’est pas pris en charge par ce navigateur.';
+      return;
+    }
+    try {
+      const formats = await window.BarcodeDetector.getSupportedFormats();
+      if (!formats.includes('qr_code')) {
+        scannerStatus.textContent = 'Ce navigateur ne prend pas en charge les QR codes par caméra.';
+        return;
+      }
+      qrDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      scannerStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false
+      });
+      scannerVideo.srcObject = scannerStream;
+      await scannerVideo.play();
+      scannerRunning = true;
+      scannerFrame.classList.add('is-active');
+      startScanner.hidden = true;
+      stopScanner.hidden = false;
+      scannerStatus.textContent = 'Caméra active — placez le QR code de la table dans le cadre.';
+      scanForQr();
+    } catch (error) {
+      stopCameraScanner();
+      scannerStatus.textContent = error.name === 'NotAllowedError'
+        ? 'Autorisez l’accès à la caméra pour scanner le QR code.'
+        : 'Impossible d’activer la caméra. Vérifiez les autorisations puis réessayez.';
+      console.error('Activation de la caméra impossible.', error);
+    }
+  }
+
   if (table) {
     setTable(table);
     tableEntry.hidden = true;
@@ -273,14 +371,7 @@
   } else {
     tableLabel.textContent = 'Démo';
     guestStatus.textContent = 'Votre prénom démo sera ajouté automatiquement à la table.';
-    const qrTarget = new URL(location.href);
-    qrTarget.search = '';
-    qrTarget.hash = '';
-    qrTarget.searchParams.set('table', 'DEMO');
-    if (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
-      qrTarget.href = 'https://la-braise.example/table.html?table=DEMO';
-    }
-    demoQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=${encodeURIComponent(qrTarget.href)}`;
+    scannerStatus.textContent = 'Scannez le QR de votre table ou ouvrez la démo pour tester.';
   }
 
   state = loadState();
@@ -307,6 +398,7 @@
   if (table) restoreGuest();
 
   function startDemoTable() {
+    stopCameraScanner();
     setTable('DEMO');
     tableEntry.hidden = true;
     tableHero.hidden = false;
@@ -323,7 +415,13 @@
       render();
     }
   }
+  startScanner.addEventListener('click', startCameraScanner);
+  stopScanner.addEventListener('click', () => {
+    stopCameraScanner();
+    scannerStatus.textContent = 'Scan arrêté.';
+  });
   openDemo.addEventListener('click', startDemoTable);
+  window.addEventListener('pagehide', stopCameraScanner);
   if (table === 'DEMO') startDemoTable();
 
   guestForm.addEventListener('submit', event => {

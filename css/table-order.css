@@ -8,8 +8,17 @@
 .table-entry{display:grid;place-items:center;width:100%;min-height:calc(100vh - 84px);padding:30px 16px}
 .entry-panel{display:flex;flex-direction:column;align-items:center;width:min(100%,390px);padding:30px 24px 24px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--sh2);text-align:center}
 .entry-panel h1{max-width:300px;font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.18}
-.entry-qr{width:220px;height:220px;margin:22px 0;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff;object-fit:contain}
-.entry-cta{width:100%;padding:13px 20px;font-size:.9rem}
+.entry-scanner{position:relative;width:min(100%,300px);aspect-ratio:4/3;margin:20px 0 12px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#2b0b13,#771126);color:#fff}
+.entry-scanner video{display:block;width:100%;height:100%;object-fit:cover}
+.entry-scanner-guide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(35,8,15,.55);font-size:.77rem;font-weight:700}
+.entry-scanner-guide:before{position:absolute;width:66%;height:58%;border:2px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(35,8,15,.12);content:""}
+.entry-scanner-guide i,.entry-scanner-guide span{z-index:1;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.entry-scanner-guide i{font-size:1.6rem}
+.entry-scanner.is-active .entry-scanner-guide{background:transparent}
+.entry-scanner.is-active .entry-scanner-guide i,.entry-scanner.is-active .entry-scanner-guide span{display:none}
+.entry-scanner-status{min-height:2.5em;margin:0 0 12px;color:var(--muted);font-size:.72rem;line-height:1.5}
+.entry-cta{width:100%;margin-bottom:8px;padding:13px 20px;font-size:.9rem}
+.entry-cta[hidden]{display:none!important}
 .entry-cta i{transition:transform .25s}
 .entry-cta:hover i{transform:translateX(4px)}
 .entry-caption{margin-top:13px;color:var(--muted);font-size:.75rem}
@@ -145,7 +154,6 @@
   .table-number{font-size:.78rem}
   .table-entry{min-height:calc(100vh - 64px);padding:24px 16px}
   .entry-panel{padding:26px 20px 20px}
-  .entry-qr{width:200px;height:200px}
   .table-hero{width:calc(100% - 24px);height:132px;margin:12px auto 0;border-radius:17px}
   .table-hero-copy{left:18px;bottom:17px}
   .table-hero-copy>span{font-size:.56rem}
